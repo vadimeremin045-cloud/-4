@@ -1,0 +1,7 @@
+# Выполнить в папке проекта:
+git init
+git add .
+git commit -m "Add Telegram bot"
+git branch -M main
+git remote add origin https://github.com/vadimeremin045-cloud/-4.git
+git push -u origin main
