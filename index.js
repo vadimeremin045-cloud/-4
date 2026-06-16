@@ -11,33 +11,23 @@ if (!token) {
 }
 
 const bot = new TelegramBot(token, { polling: true });
-const greetedChats = new Set();
 
-async function sendGreeting(chatId) {
-  greetedChats.add(chatId);
-  await bot.sendMessage(chatId, 'Привет, октагон!');
-}
-
-// Команда /start обрабатывается отдельно от общего хэндлера message.
+// Команда /start обрабатывается отдельно от обработчика message.
 bot.onText(/^\/start$/, async (msg) => {
   const chatId = msg.chat.id;
-  await sendGreeting(chatId);
+
+  await bot.sendMessage(chatId, 'Привет, октагон!');
 });
 
-// Общий обработчик обычных сообщений.
+// Здесь обрабатываются только обычные сообщения, не команды.
 bot.on('message', async (msg) => {
-  const chatId = msg.chat.id;
   const text = msg.text || '';
 
-  // Команды не обрабатываем здесь — для /start есть отдельный обработчик выше.
   if (text.startsWith('/')) {
     return;
   }
 
-  // Если пользователь написал первым сообщением не /start, тоже приветствуем его один раз.
-  if (!greetedChats.has(chatId)) {
-    await sendGreeting(chatId);
-  }
+  // Логика для обычных сообщений может быть добавлена здесь.
 });
 
 bot.on('polling_error', (error) => {
